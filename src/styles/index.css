@@ -1,0 +1,175 @@
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   NeuralPath art direction — "Field Notebook"
+   Warm ink + bone paper. One signal colour (ember) marks where you are;
+   moss marks what you've finished. No blue/purple gradients.
+   ------------------------------------------------------------------ */
+
+:root,
+[data-theme='dark'] {
+  --bg: #0f0e0c;
+  --bg-raised: #171512;
+  --bg-sunk: #0b0a09;
+  --line: #2a2620;
+  --line-strong: #3d372e;
+  --ink: #ece6d9;
+  --ink-2: #a39b8c;
+  --ink-3: #6f685c;
+  --signal: #ff6a3d;
+  --signal-ink: #1a0b05;
+  --moss: #b0cc6e;
+  --ochre: #e6b255;
+  --rose: #e2809b;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f4efe4;
+  --bg-raised: #ece5d6;
+  --bg-sunk: #faf7f0;
+  --line: #d9d0bd;
+  --line-strong: #bdb29a;
+  --ink: #1c1915;
+  --ink-2: #5b5448;
+  --ink-3: #857d6e;
+  --signal: #d4401a;
+  --signal-ink: #fff6ef;
+  --moss: #567018;
+  --ochre: #9a6a12;
+  --rose: #b03c61;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunk: var(--bg-sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-moss: var(--moss);
+  --color-ochre: var(--ochre);
+  --color-rose: var(--rose);
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--signal-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@layer components {
+  /* Editorial type scale */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 144, 'SOFT' 0;
+    font-weight: 380;
+    letter-spacing: -0.025em;
+    line-height: 0.98;
+  }
+  .display em {
+    font-style: italic;
+    font-weight: 340;
+    color: var(--signal);
+  }
+  .serif {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 48;
+    letter-spacing: -0.012em;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline-t {
+    border-top: 1px solid var(--line);
+  }
+  .hairline-b {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Reduced motion: honour OS setting unless user forces full motion; force-off via data-motion */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *,
+  html:not([data-motion='full']) *::before,
+  html:not([data-motion='full']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--signal);
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
